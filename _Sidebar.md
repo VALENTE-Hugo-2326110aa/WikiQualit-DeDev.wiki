@@ -20,3 +20,4 @@
     - [Désavantage](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#d%C3%A9savantage-)
   - [Exemple d'utilisation](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#exemple-dutilisation-)
   - [Implémentation](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#impl%C3%A9mentation-)
+  - [Conclusion](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#conclusion-)
