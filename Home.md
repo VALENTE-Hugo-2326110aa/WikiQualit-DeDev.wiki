@@ -104,7 +104,7 @@ Voici un exemple concret mettant en œuvre un système de gestion de boissons av
 
 L'interface `Boisson` définit les méthodes que toutes les boissons doivent implémenter.
 
-```
+```java
 public interface Boisson {
     // Retourne la description de la boisson
     String getDescription();
@@ -119,7 +119,7 @@ public interface Boisson {
 
 La classe `Cafe` représente une boisson simple sans aucune option.
 
-```
+```java
 public class Cafe implements Boisson {
 
     @Override
@@ -143,7 +143,7 @@ public class Cafe implements Boisson {
 
 La classe 'BoissonDecorateur' encapsule un objet 'Boisson' et redéfinit ses méthodes.
 
-```
+```java
 public abstract class BoissonDecorateur implements Boisson {
     protected Boisson boisson;
 
@@ -171,7 +171,7 @@ public abstract class BoissonDecorateur implements Boisson {
 #### 4. Décorateurs concrets
 
 ##### Ajout de sucre :
-```
+```java
 public class Sucre extends BoissonDecorateur {
     public Sucre(Boisson boisson) {
         super(boisson);
@@ -191,7 +191,7 @@ public class Sucre extends BoissonDecorateur {
 ```
 
 ##### Ajout de lait :
-```
+```java
 public class Lait extends BoissonDecorateur {
     public Lait(Boisson boisson) {
         super(boisson);
@@ -212,7 +212,7 @@ public class Lait extends BoissonDecorateur {
 
 #### 5. Utilisation
 Voici un exemple de création d’un café personnalisé avec plusieurs options :
-```
+```java
 public class Main {
     public static void main(String[] args) {
         // Création d'un café simple
