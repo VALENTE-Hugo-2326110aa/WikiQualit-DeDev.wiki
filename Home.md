@@ -372,8 +372,7 @@ Le singleton permet d'avoir une unique instance d'un objet en restreignant l'ins
 ---
 
 ### Définition :
-Un Singleton est une classe dont une seule instance peut exister à la fois. Cela est utile lorsque vous avez besoin d'une seule instance pour contrôler l'accès à une ressource partagée, comme une base de données ou une file d'attente de tâches.
-Le Singleton sert à s'assurer qu'il n'y a qu'un seul objet d'une certaine classe dans toute une application, et que cet objet peut être utilisé partout dans le programme.
+le singleton est un [patron de conception](https://fr.wikipedia.org/wiki/Patron_de_conception) (design pattern), appartenant à la catégorie des patrons de création, dont l'objectif est de restreindre l'instanciation d'une classe à un seul objet. On fournira alors un accès global à celui-ci. Il s'agit d'un des patrons de création les plus simples mais les plus couramment utilisés
 
 ---
 
