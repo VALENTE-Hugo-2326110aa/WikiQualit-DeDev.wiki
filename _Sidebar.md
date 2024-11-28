@@ -10,5 +10,12 @@
   - [Conclusion](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#conclusion)
 
 - [Le Singleton](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#le-singleton)
-
-
+  - [Résumé](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#r%C3%A9sum%C3%A9-)
+  - [Définition](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#d%C3%A9finition-)
+  - [Utilité](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#utilit%C3%A9-)
+    - [1. Utilisation Principale](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#1-utilisation-principale)
+    - [2. Problèmes Résolus](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#2-probl%C3%A8mes-r%C3%A9solus-)
+    - [3. Avantage](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#3-avantage-)
+    - [4. Désavantage](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#4-d%C3%A9savantage-)
+    - [5. Exemple d'utilisation](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#5-exemple-dutilisation-)
+    - [6. Implémentation](https://github.com/VALENTE-Hugo-2326110aa/WikiQualit-DeDev/wiki#6-impl%C3%A9mentation-)
