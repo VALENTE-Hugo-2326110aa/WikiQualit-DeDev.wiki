@@ -77,19 +77,19 @@ Le modèle Décorateur repose sur quatre éléments principaux :
 
 ```plaintext
 +------------------+
-| Component        |<---------------+
+| Composant        |<---------------+
 | + operation()    |                |
 +------------------+                |
           ^                         |
           |                         |
 +------------------+        +---------------------+
-| ConcreteComponent|        | Decorator           |
+| ConposantConcret |        | Decorateur          |
 | + operation()    |        | + operation()       |
 +------------------+        +---------------------+
                                     ^
                                     |
                       +---------------------+
-                      | ConcreteDecoratorA  |
+                      | DecorateurConcretA  |
                       | + operation()       |
                       +---------------------+
 ```
@@ -286,20 +286,20 @@ Lorsqu’un utilisateur regarde une vidéo sur Netflix, plusieurs couches de fon
           ^                         |
           |                         |
 +------------------+        +---------------------+
-| BaseStream       |        | StreamDecorator     |
-| + play()         |        | + play()           |
+| StreamDeBase     |        | DecorateurStream    |
+| + play()         |        | + play()            |
 +------------------+        +---------------------+
                                     ^
                                     |
                       +---------------------------+
-                      | CompressionDecorator      |
-                      | + play()                 |
+                      | DecorateurCompression     |
+                      | + play()                  |
                       +---------------------------+
                                     ^
                                     |
                       +---------------------------+
-                      | EncryptionDecorator       |
-                      | + play()                 |
+                      | DecorateurCryptage        |
+                      | + play()                  |
                       +---------------------------+
 
 ```
@@ -320,9 +320,9 @@ Ces fonctionnalités sont ajoutées dynamiquement au flux vidéo en suivant le m
 ##### Illustration simplifiée en pseudo-code
 
 ```
-Stream videoStream = new BaseStream();       // Flux vidéo de base
-videoStream = new EncryptionDecorator(videoStream);  // Ajout du chiffrement
-videoStream = new CompressionDecorator(videoStream); // Ajout de la compression
+Stream VideoStream = new StreamDeBase();       // Flux vidéo de base
+VideoStream = new DecorateurCryptage(videoStream);  // Ajout du chiffrement
+VideoStream = new DecorateurCompression(videoStream); // Ajout de la compression
 videoStream = new NetworkAdaptationDecorator(videoStream); // Adaptation réseau
 
 videoStream.play(); // Le flux final combine toutes les fonctionnalités
