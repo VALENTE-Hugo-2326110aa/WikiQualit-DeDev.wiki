@@ -451,7 +451,7 @@ public class DatabaseConnectionTest {
 
 Exemple des fonctions présente dans une classe Singleton :
 
-```
+```java
 public final class Singleton {
     private static Singleton instance;
 
