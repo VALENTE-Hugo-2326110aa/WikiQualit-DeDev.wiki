@@ -447,9 +447,9 @@ public class DatabaseConnectionTest {
 - **Connexion à la Base de Données** : Assure qu'il n'y a qu'une seule connexion active, évitant ainsi des conflits ou la surcharge de la base de données.
 - **Service de Journalisation** : Centralise la gestion des logs, évitant la duplication d'informations et assurant un enregistrement cohérent des événements.
 
-#### 6. Implémentation :
+## Implémentation :
 
-##### Principe en Algorithmie :
+### Principe en Algorithmie :
 
 ```
 Classe Singleton:
@@ -474,7 +474,7 @@ Classe Singleton:
         // Logiciel ou fonctionalité de la classe
 ```
 
-##### En Java :
+### En Java :
 
 ```java
 public final class Singleton {
