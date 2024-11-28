@@ -1,6 +1,6 @@
 # Les Décorateurs et le Singleton en Java
 
-## Wiki : Les Décorateurs en Java
+## Les Décorateurs
 
 ---
 
@@ -61,7 +61,7 @@ Le modèle Décorateur repose sur quatre éléments principaux :
 
 2. **Composant concret (Concrete Component)** :
    - Une classe qui implémente le composant de base.
-   - Exemple : Une classe `Café` qui fournit la description et le coût d’une boisson de base.
+   - Exemple : Une classe `Cafe` qui fournit la description et le coût d’une boisson de base.
 
 3. **Décorateur abstrait (Abstract Decorator)** :
    - Une classe abstraite qui étend le composant et contient une référence à un autre composant (qu'elle décore).
@@ -102,7 +102,7 @@ Voici un exemple concret mettant en œuvre un système de gestion de boissons av
 
 #### 1. Interface de base
 
-L'interface 'Boisson' définit les méthodes que toutes les boissons doivent implémenter.
+L'interface `Boisson` définit les méthodes que toutes les boissons doivent implémenter.
 
 ```
 public interface Boisson {
@@ -117,7 +117,7 @@ public interface Boisson {
 
 #### 2. Composant concret
 
-La classe 'Cafe' représente une boisson simple sans aucune option.
+La classe `Cafe` représente une boisson simple sans aucune option.
 
 ```
 public class Cafe implements Boisson {
@@ -136,7 +136,7 @@ public class Cafe implements Boisson {
 ```
 
 ##### Explication :
-- La classe 'Cafe' implémente l'interface 'Boisson'.
+- La classe `Cafe` implémente l'interface `Boisson`.
 - Elle fournit une description simple ("Café") et un coût fixe (2.0€).
 
 #### 3. Classe Décorateur abstraite
@@ -165,10 +165,203 @@ public abstract class BoissonDecorateur implements Boisson {
 ```
 
 ##### Explication :
-- 'BoissonDecorateur' agit comme une couche intermédiaire.
+- `BoissonDecorateur` agit comme une couche intermédiaire.
 - Elle délègue les appels à l'objet qu'elle encapsule, permettant d'ajouter des comportements sans altérer l'objet de base.
 
+#### 4. Décorateurs concrets
 
+##### Ajout de sucre :
+```
+public class Sucre extends BoissonDecorateur {
+    public Sucre(Boisson boisson) {
+        super(boisson);
+    }
+
+    @Override
+    public String getDescription() {
+        return boisson.getDescription() + ", Sucre"; // Ajout de "Sucre"
+    }
+
+    @Override
+    public double getCout() {
+        return boisson.getCout() + 0.2; // Ajout de 0.2€ au coût
+    }
+}
+
+```
+
+##### Ajout de lait :
+```
+public class Lait extends BoissonDecorateur {
+    public Lait(Boisson boisson) {
+        super(boisson);
+    }
+
+    @Override
+    public String getDescription() {
+        return boisson.getDescription() + ", Lait"; // Ajout de "Lait"
+    }
+
+    @Override
+    public double getCout() {
+        return boisson.getCout() + 0.5; // Ajout de 0.5€ au coût
+    }
+}
+
+```
+
+#### 5. Utilisation
+Voici un exemple de création d’un café personnalisé avec plusieurs options :
+```
+public class Main {
+    public static void main(String[] args) {
+        // Création d'un café simple
+        Boisson cafe = new Cafe();
+
+        // Ajout de sucre
+        cafe = new Sucre(cafe);
+
+        // Ajout de lait
+        cafe = new Lait(cafe);
+
+        // Affichage final
+        System.out.println(cafe.getDescription() + " coûte " + cafe.getCout() + "€");
+    }
+}
+
+```
+
+##### Résultat attendu :
+```
+Café, Sucre, Lait coûte 2.7€
+```
+
+
+---
+
+### Avantages et Limites
+
+#### Avantages
+
+- **Flexibilité accrue :** Ajoute des fonctionnalités à la volée, sans modifier les classes existantes.
+
+- **Réduction de la complexité :** Évite la création de multiples sous-classes pour chaque variation.
+
+- **Respect du principe d’ouverture/fermeture :** Permet d’ajouter des comportements sans modifier le code existant.
+
+- **Réutilisabilité :** Les décorateurs peuvent être combinés ou appliqués à différents objets.
+
+
+#### Limites
+
+- **Complexité accrue :** Une chaîne de décorateurs peut rendre le suivi du comportement final difficile.
+
+- **Surcharge d’objets :** Chaque décorateur ajoute un niveau supplémentaire d’enveloppement, ce qui peut affecter les performances dans les systèmes critiques.
+
+- **Erreurs de configuration :** Une mauvaise combinaison de décorateurs peut entraîner des comportements inattendus.
+
+
+---
+
+### Applications pratiques
+
+#### Exemple d’entreprise : Netflix
+
+Netflix utilise une implémentation du modèle Décorateur dans ses systèmes de streaming pour enrichir dynamiquement les fonctionnalités des flux vidéo.
+
+##### Contexte
+
+Lorsqu’un utilisateur regarde une vidéo sur Netflix, plusieurs couches de fonctionnalités sont appliquées dynamiquement au flux vidéo :
+
+1. **Chiffrement :** La vidéo est encryptée pour sécuriser le transfert.
+2. **Compression :** Le flux vidéo est compressé pour réduire la bande passante.
+3. **Adaptation au réseau :** La résolution de la vidéo est ajustée dynamiquement en fonction de la qualité de la connexion.
+
+##### Illustration UML pour Netflix
+```
++------------------+
+| VideoStream      |<----------------+
+| + play()         |                |
++------------------+                |
+          ^                         |
+          |                         |
++------------------+        +---------------------+
+| BaseStream       |        | StreamDecorator     |
+| + play()         |        | + play()           |
++------------------+        +---------------------+
+                                    ^
+                                    |
+                      +---------------------------+
+                      | CompressionDecorator      |
+                      | + play()                 |
+                      +---------------------------+
+                                    ^
+                                    |
+                      +---------------------------+
+                      | EncryptionDecorator       |
+                      | + play()                 |
+                      +---------------------------+
+
+```
+
+##### Implémentation
+
+Ces fonctionnalités sont ajoutées dynamiquement au flux vidéo en suivant le modèle Décorateur :
+
+- Le **flux vidéo de base** est le composant de départ.
+- Chaque fonctionnalité (chiffrement, compression, adaptation) est encapsulée dans un décorateur.
+- Ces décorateurs peuvent être empilés dans n’importe quel ordre en fonction des besoins de l’utilisateur ou des conditions réseau.
+
+##### Avantages pour Netflix
+
+- **Flexibilité :** Permet de moduler les fonctionnalités selon les utilisateurs et les conditions réseau.
+- **Évolutivité :** Les possibles nouvelles fonctionnalités peuvent être ajoutées sans modifier le flux de base.
+
+##### Illustration simplifiée en pseudo-code
+
+```
+Stream videoStream = new BaseStream();       // Flux vidéo de base
+videoStream = new EncryptionDecorator(videoStream);  // Ajout du chiffrement
+videoStream = new CompressionDecorator(videoStream); // Ajout de la compression
+videoStream = new NetworkAdaptationDecorator(videoStream); // Adaptation réseau
+
+videoStream.play(); // Le flux final combine toutes les fonctionnalités
+
+```
+
+---
+
+
+### Conclusion
+
+Le modèle Décorateur est une solution incontournable dans le développement d'applications modernes nécessitant des objets modulables et extensibles.  
+Il se distingue par son **approche dynamique**, qui enrichit les fonctionnalités d’un objet sans affecter directement sa structure de base. En favorisant la **composition** sur l'**héritage**, il résout des problèmes critiques tels que l'explosion des sous-classes et le couplage rigide.
+
+Grâce à ses nombreux avantages, il trouve des applications dans des domaines variés, des systèmes de streaming (Netflix) aux API en Java. Toutefois, comme tout modèle, son utilisation nécessite une compréhension claire des besoins et un équilibre pour éviter une complexité excessive.
+
+#### En résumé, le modèle Décorateur :
+
+- Renforce la **modularité** et la **maintenabilité** du code.
+- Offre une grande **flexibilité** pour répondre aux exigences changeantes des projets logiciels.
+- Constitue un **outil puissant**, essentiel pour tout développeur cherchant à créer des systèmes robustes et évolutifs.
+
+
+---
+
+### Références et ressources
+
+- [Design Patterns: Elements of Reusable Object-Oriented Software](https://en.wikipedia.org/wiki/Design_Patterns)
+- [Java API Documentation (java.io)](https://docs.oracle.com/javase/8/docs/api/java/io/package-summary.html)
+- Netflix Tech Blog : [https://netflixtechblog.com/](https://netflixtechblog.com/)
+- Tutoriels sur le modèle Décorateur :
+  - [Baeldung - Java Decorator Pattern](https://www.baeldung.com/java-decorator-pattern)
+  - [GeeksforGeeks - Decorator Pattern](https://www.geeksforgeeks.org/decorator-pattern/)
+- Vidéo explicative : [Design Patterns en Java - Décorateur (YouTube)](https://www.youtube.com/results?search_query=decorator+pattern+java)
+
+
+
+---
+---
 
 
 ## Le Singleton 
