@@ -6,24 +6,24 @@
 
 ### Introduction
 
-Le modèle de conception **Décorateur** est une solution structurelle destinée à enrichir dynamiquement les fonctionnalités d’un objet, tout en minimisant les modifications du code existant. Ce modèle repose sur une approche modulaire et flexible qui utilise la **composition** plutôt que l'**héritage**.
+Le modèle de conception **Décorateur** est une solution structurelle destinée à enrichir dynamiquement les fonctionnalités d’un objet en minimisant les modifications du code existant. Ce modèle repose sur une approche modulaire et flexible qui utilise la **composition** plutôt que l'**héritage**.
 
-#### Pourquoi est-ce important ?
+#### Pourquoi c'est important ?
 
 Dans les systèmes logiciels, les exigences évoluent constamment. Ajouter des fonctionnalités sans casser le code existant est un défi majeur pour les développeurs. Le modèle Décorateur répond à ce besoin en permettant :
 
-1. **L'extensibilité** : Ajouter ou modifier des comportements sans toucher à la structure de base.
-2. **La modularité** : Combiner des fonctionnalités sans créer une explosion de sous-classes.
+1. **L'extensibilité :** Ajouter ou modifier des comportements sans toucher à la structure de base.
+2. **La modularité :** Combiner des fonctionnalités sans créer une explosion de sous-classes.
 
-**Exemple du quotidien** : Pensez à une pizza. Vous commencez avec une base simple (margarita), puis vous ajoutez des ingrédients comme du fromage, des champignons, ou du jambon. Chaque ajout enrichit la pizza sans modifier la base. Le modèle Décorateur suit le même principe pour les objets en programmation.
+**Exemple du quotidien :** Pensez à une pizza. Vous commencez avec une base simple (margarita), puis vous ajoutez des ingrédients comme du fromage, des champignons, ou du jambon. Chaque ajout enrichit la pizza sans modifier la base. Le modèle Décorateur suit le même principe pour les objets en programmation.
 
 ---
 
 ### Problème à résoudre
 
-#### Limitation de l’héritage
+#### Limite de l’héritage
 
-L’héritage est souvent utilisé pour étendre les fonctionnalités d’une classe. Cependant, cela peut entraîner une explosion de sous-classes lorsqu'il faut gérer de nombreuses combinaisons possibles de fonctionnalités.
+L’héritage est souvent utilisé pour étendre les fonctionnalités d’une classe. Cependant, cela entraine une explosion de sous-classes lorsqu'il faut gérer de nombreuses combinaisons possibles de fonctionnalités soit $2^{\text{nombre d'options}}$.
 
 #### Exemple
 
