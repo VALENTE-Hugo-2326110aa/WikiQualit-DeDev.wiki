@@ -449,7 +449,32 @@ public class DatabaseConnectionTest {
 
 #### 6. Implémentation :
 
-Exemple des fonctions présente dans une classe Singleton :
+##### Principe en Algorithmie :
+
+```
+Classe Singleton:
+    // Variable privée pour stocker l'instance unique
+    Privée static instance
+
+    // Constructeur privé pour empêcher l'instanciation externe
+    Privé Constructor():
+        Si instance existe déjà:
+            // Si l'instance existe, lève une exception ou fait rien
+        Sinon:
+            // Initialise l'instance unique
+
+    // Méthode publique pour accéder à l'instance unique
+    Public static obtenirInstance():
+        Si instance est null:
+            Créer une nouvelle instance de la classe
+        Retourner l'instance
+
+    // Autres méthodes de la classe
+    Méthode exempleMéthode():
+        // Logiciel ou fonctionalité de la classe
+```
+
+##### En Java :
 
 ```java
 public final class Singleton {
