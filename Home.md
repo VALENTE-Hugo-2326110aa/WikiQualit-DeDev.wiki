@@ -495,7 +495,7 @@ public final class Singleton {
 }
 ```
 
-### Conclusion
+### Conclusion :
 
 Le Singleton est un patron de conception (design pattern) qui garantit qu'une classe ne possède qu'une seule instance dans le programme, et fournit un point d'accès global à cette instance. L'objectif principal du Singleton est de contrôler l'accès à une ressource partagée (comme une connexion à une base de données, un gestionnaire de configuration, ou un journal de logs) et de s'assurer qu'il n'y a pas de création multiple d'instances de cette ressource.
 
