@@ -372,7 +372,8 @@ Le singleton permet d'avoir une unique instance d'un objet en restreignant l'ins
 ---
 
 ### Définition :
-le singleton est un [patron de conception](https://fr.wikipedia.org/wiki/Patron_de_conception) (design pattern), appartenant à la catégorie des patrons de création, dont l'objectif est de restreindre l'instanciation d'une classe à un seul objet. On fournira alors un accès global à celui-ci. Il s'agit d'un des patrons de création les plus simples mais les plus couramment utilisés
+le singleton est un [patron de conception](https://fr.wikipedia.org/wiki/Patron_de_conception) (design pattern), appartenant à la catégorie des patrons de création, dont l'objectif est de restreindre l'instanciation d'une classe à un seul objet. On fournira alors un accès global à celui-ci. Il s'agit d'un des patrons de création les plus simples mais les plus couramment utilisés.
+<sub><sup>*Wikipédia*</sup></sub>
 
 ---
 
@@ -387,12 +388,14 @@ Le pattern Singleton est essentiel pour plusieurs raisons. Voici en détail à q
 - **Consistance de l'État** : Garantit qu'une seule instance est utilisée, ce qui maintient l'état de l'application cohérent.
 - **Synchronisation et Thread-Safety** : En environnement multi-thread, le Singleton peut contrôler l'accès concurrent à la ressource, évitant ainsi les conflits et les incohérences.
 
-#### 3. Avantage :
+### Avantage et Désavantage :
+
+#### Avantage :
 - **Simplicité et Facilité d'Accès** : Permet d'avoir un point d'acces commun de manière simple.
 - **Réduction du Coût en Ressource** : Avoir une seule instance de l'objet permet de ne pas surcharger la mémoire et donc d'économiser des ressources.
 - **Maintenabilité** : Facilite la gestion et le contrôle de l'accès à la ressource partagée.
 
-#### 4. Désavantage :
+#### Désavantage :
 - **Difficile à tester** : Le principe même du Singleton rend les tests plutôt difficile puisqu'il n'éxiste qu'une seule instance qui peut être partagé entre plusieur test. Cela peut nuire à l'isolation des tests et rendre le processus de test plus compliqué.
 
 **Exemple de Code (Java) :**
@@ -442,7 +445,7 @@ public class DatabaseConnectionTest {
 }
 ```
 
-#### 5. Exemple d'utilisation :
+## Exemple d'utilisation :
 - **Connexion à la Base de Données** : Assure qu'il n'y a qu'une seule connexion active, évitant ainsi des conflits ou la surcharge de la base de données.
 - **Service de Journalisation** : Centralise la gestion des logs, évitant la duplication d'informations et assurant un enregistrement cohérent des événements.
 
