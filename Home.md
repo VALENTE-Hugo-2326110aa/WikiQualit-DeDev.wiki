@@ -366,4 +366,106 @@ Grâce à ses nombreux avantages, il trouve des applications dans des domaines v
 
 ## Le Singleton 
 
+# Résumé :
+Le singleton permet d'avoir une unique instance d'un objet en restreignant l'instanciation de celui-ci et en renvoyant une unique instance.
+
+---
+
+# Définition :
+Un Singleton est une classe dont une seule instance peut exister à la fois. Cela est utile lorsque vous avez besoin d'une seule instance pour contrôler l'accès à une ressource partagée, comme une base de données ou une file d'attente de tâches.
+Le Singleton sert à s'assurer qu'il n'y a qu'un seul objet d'une certaine classe dans toute une application, et que cet objet peut être utilisé partout dans le programme.
+
+---
+
+# Utilité :
+Le pattern Singleton est essentiel pour plusieurs raisons. Voici en détail à quoi il sert et les problèmes qu'il résout :
+
+## 1. Utilisation Principale
+- **Accès Contrôlé à une Ressource Unique** : Le Singleton permet de s'assurer qu'une seule instance d'une classe est créée et fournit un point d'accès global à cette instance. Cela est particulièrement utile pour des ressources partagées comme des connexions de base de données, des fichiers de configuration ou des objets de journalisation.
+
+## 2. Problèmes Résolus :
+- **Gestion des Ressources** : Empêche la création d'instances multiples d'une classe, ce qui est crucial pour les ressources coûteuses en mémoire ou en traitement.
+- **Consistance de l'État** : Garantit qu'une seule instance est utilisée, ce qui maintient l'état de l'application cohérent.
+- **Synchronisation et Thread-Safety** : En environnement multi-thread, le Singleton peut contrôler l'accès concurrent à la ressource, évitant ainsi les conflits et les incohérences.
+
+## 3. Avantage :
+- **Simplicité et Facilité d'Accès** : Permet d'avoir un point d'acces commun de manière simple.
+- **Réduction du Coût en Ressource** : Avoir une seule instance de l'objet permet de ne pas surcharger la mémoire et donc d'économiser des ressources.
+- **Maintenabilité** : Facilite la gestion et le contrôle de l'accès à la ressource partagée.
+
+## 4. Désavantage :
+- **Difficile à tester** : Le principe même du Singleton rend les tests plutôt difficile puisqu'il n'éxiste qu'une seule instance qui peut être partagé entre plusieur test. Cela peut nuire à l'isolation des tests et rendre le processus de test plus compliqué.
+
+**Exemple de Code (Java) :**
+Création de la classe *DatabaseConnection*
+```java
+public class DatabaseConnection {
+    private static DatabaseConnection instance;
+
+    // Constructeur privé pour empêcher l'instanciation directe
+    private DatabaseConnection() {
+        // Code pour initialiser la connexion à la base de données
+    }
+
+    // Méthode pour récupérer l'instance unique
+    public static DatabaseConnection getInstance() {
+        if (instance == null) {
+            instance = new DatabaseConnection();
+        }
+        return instance;
+    }
+
+    public void connect() {
+        System.out.println("Connexion à la base de données.");
+    }
+
+    public void disconnect() {
+        System.out.println("Déconnexion de la base de données.");
+    }
+}
+```
+Problème du test
+```java
+public class DatabaseConnectionTest {
+
+    @Test
+    public void testConnection() {
+        DatabaseConnection db1 = DatabaseConnection.getInstance();
+        db1.connect();
+
+        // Test de la déconnexion
+        DatabaseConnection db2 = DatabaseConnection.getInstance();
+        db2.disconnect();
+
+        // Problème : db1 et db2 font référence à la même instance
+        // Ce test peut devenir non déterministe si les méthodes changent l'état global
+    }
+}
+```
+
+## 5. Exemple d'utilisation :
+- **Connexion à la Base de Données** : Assure qu'il n'y a qu'une seule connexion active, évitant ainsi des conflits ou la surcharge de la base de données.
+- **Service de Journalisation** : Centralise la gestion des logs, évitant la duplication d'informations et assurant un enregistrement cohérent des événements.
+
+## 6. Implémentation :
+
+Exemple des fonctions présente dans une classe Singleton :
+
+```
+public final class Singleton {
+    private static Singleton instance;
+
+    private Singleton() {
+      // Le constructeur doit être en private pour ne pas pouvoir être instancié ailleurs.
+    }
+
+    public static Singleton getInstance(String value) {
+        if (instance == null) {
+            instance = new Singleton(value);
+        }
+        return instance;
+    }
+}
+```
+
 
