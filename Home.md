@@ -445,13 +445,13 @@ public class DatabaseConnectionTest {
 }
 ```
 
-## Exemple d'utilisation :
+### Exemple d'utilisation :
 - **Connexion à la Base de Données** : Assure qu'il n'y a qu'une seule connexion active, évitant ainsi des conflits ou la surcharge de la base de données.
 - **Service de Journalisation** : Centralise la gestion des logs, évitant la duplication d'informations et assurant un enregistrement cohérent des événements.
 
-## Implémentation :
+### Implémentation :
 
-### Principe en Algorithmie :
+#### Principe en Algorithmie :
 
 ```
 Classe Singleton:
@@ -476,7 +476,7 @@ Classe Singleton:
         // Logiciel ou fonctionalité de la classe
 ```
 
-### En Java :
+##### En Java :
 
 ```java
 public final class Singleton {
@@ -495,4 +495,7 @@ public final class Singleton {
 }
 ```
 
+### Conclusion
+
+Le Singleton est un patron de conception (design pattern) qui garantit qu'une classe ne possède qu'une seule instance dans le programme, et fournit un point d'accès global à cette instance. L'objectif principal du Singleton est de contrôler l'accès à une ressource partagée (comme une connexion à une base de données, un gestionnaire de configuration, ou un journal de logs) et de s'assurer qu'il n'y a pas de création multiple d'instances de cette ressource.
 
